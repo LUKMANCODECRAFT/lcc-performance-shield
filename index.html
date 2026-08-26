@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCC Performance Shield | Enterprise Telemetry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🛰️ LCC Performance Shield</h1>
+        <p class="subtitle">Programmatic API Latency & Uptime Monitor v2.0</p>
+    </header>
+
+    <main>
+        <section class="card controls-card">
+            <h3>Target Configuration & Parameters</h3>
+            <div class="target-mode-toggle">
+                <button id="mode-preset-btn" class="btn-subtle active">Preset Targets</button>
+                <button id="mode-custom-btn" class="btn-subtle">Custom URL Endpoint</button>
+            </div>
+            
+            <div class="control-group" id="preset-group">
+                <label for="endpoint-selector">Select Monitor Target:</label>
+                <select id="endpoint-selector">
+                    <option value="https://open.er-api.com/v6/latest/USD">Exchange Rate API (Financial Core)</option>
+                    <option value="https://api.github.com">GitHub Public API (Developer Core)</option>
+                    <option value="https://jsonplaceholder.typicode.com/posts/1">JSONPlaceholder API (REST Core)</option>
+                    <option value="https://api.coingecko.com/api/v3/ping">CoinGecko API (Crypto Infrastructure)</option>
+                    <option value="https://httpbin.org/delay/1">Httpbin Delay Simulator (High Latency Test)</option>
+                </select>
+            </div>
+
+            <div class="control-group hidden" id="custom-group">
+                <label for="custom-url-input">Custom Target API Endpoint URL:</label>
+                <input type="url" id="custom-url-input" placeholder="https://api.yourdomain.com/health" class="text-input">
+            </div>
+
+            <div class="config-row">
+                <div class="config-item">
+                    <label for="interval-select">Polling Frequency:</label>
+                    <select id="interval-select">
+                        <option value="1000">1 Second (High Frequency)</option>
+                        <option value="2000">2 Seconds</option>
+                        <option value="3000" selected>3 Seconds (Standard)</option>
+                        <option value="5000">5 Seconds</option>
+                        <option value="10000">10 Seconds (Relaxed)</option>
+                    </select>
+                </div>
+                <div class="config-item checkbox-item">
+                    <label for="audio-alert-chk">
+                        <input type="checkbox" id="audio-alert-chk"> Audio Bleep on Latency Warning/Degraded
+                    </label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="start-btn">Initiate Shield Tracking</button>
+                <button id="stop-btn" class="btn-danger" disabled>Halt Monitor</button>
+                <button id="single-ping-btn" class="btn-secondary">Probe Target Once</button>
+            </div>
+        </section>
+
+        <section class="telemetry-grid">
+            <div class="card metric-card">
+                <h4>Average Latency</h4>
+                <p id="avg-latency">0ms</p>
+            </div>
+            <div class="card metric-card">
+                <h4>Uptime Metric</h4>
+                <p id="uptime-pct">100%</p>
+            </div>
+            <div class="card metric-card">
+                <h4>Total Pings Sent</h4>
+                <p id="total-requests">0</p>
+            </div>
+            <div class="card metric-card">
+                <h4>Min / Max Latency</h4>
+                <p id="min-max-latency">0 / 0 ms</p>
+            </div>
+            <div class="card metric-card">
+                <h4>Jitter (Variance)</h4>
+                <p id="jitter-metric">0ms</p>
+            </div>
+            <div class="card metric-card">
+                <h4>Faults / Drops</h4>
+                <p id="fault-count">0</p>
+            </div>
+        </section>
+
+        <section class="card chart-card">
+            <h3>📈 Live Response Latency Sparkline</h3>
+            <div class="sparkline-container">
+                <svg id="sparkline-svg" viewBox="0 0 500 120" preserveAspectRatio="none">
+                    <path id="sparkline-path" d="" fill="none" stroke="var(--status-stable)" stroke-width="2.5" />
+                    <g id="sparkline-points"></g>
+                </svg>
+            </div>
+            <div class="sparkline-legend">
+                <span><span class="dot stable"></span> &le; 200ms Stable</span>
+                <span><span class="dot warning"></span> 201-500ms Warning</span>
+                <span><span class="dot degraded"></span> &gt; 500ms Degraded</span>
+            </div>
+        </section>
+
+        <section class="card terminal-card">
+            <div class="terminal-header">
+                <h3>🖥️ Live Stream Telemetry Console</h3>
+                <div class="terminal-actions">
+                    <button id="clear-console-btn" class="btn-tiny">Clear</button>
+                    <button id="export-log-btn" class="btn-tiny">Export Log</button>
+                </div>
+            </div>
+            <div id="terminal-stream" class="terminal-box">
+                <div class="system-line">[SYSTEM] Interface v2.0 initialized. Awaiting user tracking sequence...</div>
+            </div>
+        </section>
+    </main>
+<script src="app.js"></script>
+</body>
+</html>
